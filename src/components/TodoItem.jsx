@@ -10,7 +10,7 @@ export default function TodoItem({ id, title, completed }) {
           className="size-4 accent-green-300"
           checked={completed}
         />
-        <span className={completed ? 'text-red-500 line-through' : ''}>
+        <span className={completed ? 'text-red-500 line-through' : undefined}>
           {title}
         </span>
       </div>

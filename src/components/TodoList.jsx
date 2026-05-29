@@ -1,11 +1,22 @@
 import TodoItem from './TodoItem';
+import { useTodos } from '../hooks/useTodo';
 
 export default function TodoList() {
+  const { data: todos, isLoading, isError } = useTodos();
+
+  if (isLoading)
+    return <p className="text-center text-green-400">Loading ...</p>;
+
+  if (isError)
+    return <p className="text-center text-red-400">Something went wrong</p>;
+
+  if (todos.length === 0) return <p className="text-center">No todos found</p>;
+
   return (
     <ul className="space-y-3">
-      <TodoItem id={1} title="Title 1" completed={true} />
-      <TodoItem id={2} title="Title 2" completed={false} />
-      <TodoItem id={3} title="Title 3" completed={true} />
+      {todos.map((t) => (
+        <TodoItem key={t.id} {...t} />
+      ))}
     </ul>
   );
 }
